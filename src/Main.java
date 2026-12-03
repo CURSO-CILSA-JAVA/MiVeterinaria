@@ -1,6 +1,6 @@
-
 import java.util.ArrayList;
 import java.util.Scanner;
+import java.text.Normalizer;
 
 public class Main {
 
@@ -153,7 +153,19 @@ public class Main {
 
         for (Mascota mascota : mascotas) {
 
-            if (mascota.getNombreDueno().equalsIgnoreCase(duenoBuscado)) {
+            String nombreDueno = mascota.getNombreDueno();
+
+            String duenoNormalizado = Normalizer.normalize(
+                    nombreDueno, Normalizer.Form.NFD)
+                    .replaceAll("\\p{M}", "")
+                    .toLowerCase();
+
+            String busquedaNormalizada = Normalizer.normalize(
+                    duenoBuscado, Normalizer.Form.NFD)
+                    .replaceAll("\\p{M}", "")
+                    .toLowerCase();
+
+            if (duenoNormalizado.equals(busquedaNormalizada)) {
                 resultados.add(mascota);
             }
         }
@@ -162,8 +174,11 @@ public class Main {
 
         if (!resultados.isEmpty()) {
             preguntarSiGuarda(
-                    resultados, teclado, archivo,
-                    "busqueda_dueno_" + prepararNombre(duenoBuscado) + ".txt");
+                    resultados,
+                    teclado,
+                    archivo,
+                    "busqueda_dueno_"
+                            + prepararNombre(duenoBuscado) + ".txt");
         }
     }
 
