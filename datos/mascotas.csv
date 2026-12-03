@@ -1,7 +1,8 @@
-nombre;especie;raza;edad
-Toby;Perro;Labrador;4
-Luna;Gato;Siames;2
-Rocky;Perro;Caniche;6
-Milo;Gato;Persa;3
-Max;Perro;Ovejero Aleman;5
-Nina;Conejo;Enano;1
+nombre;especie;raza;edad;nombreDueno
+Toby;Perro;Labrador;4;María González
+Luna;Gato;Siames;2;Juan Pérez
+Rocky;Perro;Caniche;6;Lucía Fernández
+Milo;Gato;Persa;3;Carlos Rodríguez
+Mila;Gato;Persa;2;Carlos Rodríguez
+Max;Perro;Ovejero Aleman;5;Ana Martínez
+Nina;Conejo;Enano;1;Sofía López
