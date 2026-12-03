@@ -4,12 +4,16 @@ public class Mascota {
     private String especie;
     private String raza;
     private int edad;
+    private String nombreDueno;
 
-    public Mascota(String nombre, String especie, String raza, int edad) {
+    public Mascota(String nombre, String especie, String raza, int edad,
+            String nombreDueno) {
+
         this.nombre = nombre;
         this.especie = especie;
         this.raza = raza;
         this.edad = edad;
+        this.nombreDueno = nombreDueno;
     }
 
     public String getNombre() {
@@ -28,7 +32,12 @@ public class Mascota {
         return edad;
     }
 
+    public String getNombreDueno() {
+        return nombreDueno;
+    }
+
     public void mostrarDatos() {
+
         System.out.println("Nombre: " + nombre);
         System.out.println("Especie: " + especie);
         System.out.println("Raza: " + raza);
@@ -39,17 +48,20 @@ public class Mascota {
             System.out.println("Edad: " + edad + " años");
         }
 
+        System.out.println("Dueño: " + nombreDueno);
         System.out.println("----------------");
     }
 
     @Override
     public String toString() {
+
         String unidad = (edad == 1) ? " año" : " años";
 
         return "Nombre: " + nombre
                 + "\nEspecie: " + especie
                 + "\nRaza: " + raza
                 + "\nEdad: " + edad + unidad
+                + "\nDueño: " + nombreDueno
                 + "\n----------------";
     }
 }
