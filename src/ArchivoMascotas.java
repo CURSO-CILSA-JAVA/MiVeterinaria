@@ -27,19 +27,27 @@ public class ArchivoMascotas {
 
                     String[] datos = linea.split(";");
 
-                    if (datos.length == 4) {
+                    if (datos.length == 5) {
 
                         try {
+
                             String nombre = datos[0].trim();
                             String especie = datos[1].trim();
                             String raza = datos[2].trim();
                             int edad = Integer.parseInt(datos[3].trim());
+                            String nombreDueno = datos[4].trim();
 
                             if (!nombre.isEmpty() && !especie.isEmpty()
-                                    && !raza.isEmpty() && edad >= 0) {
+                                    && !raza.isEmpty() && edad >= 0
+                                    && !nombreDueno.isEmpty()) {
 
                                 Mascota mascota = new Mascota(
-                                        nombre, especie, raza, edad);
+                                        nombre,
+                                        especie,
+                                        raza,
+                                        edad,
+                                        nombreDueno
+                                );
 
                                 mascotas.add(mascota);
 
@@ -49,15 +57,15 @@ public class ArchivoMascotas {
                             }
 
                         } catch (NumberFormatException e) {
+
                             System.out.println(
-                                "Se omitió un registro porque la edad no es un número: "
-                                + linea);
+                                "La edad no es un número: " + linea);
                         }
 
                     } else {
+
                         System.out.println(
-                            "Se omitió un registro porque no tiene cuatro campos: "
-                            + linea);
+                            "El registro no tiene cinco campos: " + linea);
                     }
                 }
 
@@ -65,6 +73,7 @@ public class ArchivoMascotas {
             }
 
         } catch (IOException e) {
+
             System.out.println(
                 "Error al leer el archivo: " + e.getMessage());
         }
@@ -96,6 +105,7 @@ public class ArchivoMascotas {
                 "Los resultados se guardaron en: " + ruta);
 
         } catch (IOException e) {
+
             System.out.println(
                 "Error al guardar los resultados: " + e.getMessage());
         }
